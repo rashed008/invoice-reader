@@ -8,7 +8,7 @@
   2. Choose how invoices are read:
      - **Free, as I tested it:** `AI_PROVIDER=openrouter`, a free OpenRouter key as `OPENROUTER_API_KEY`, and `AI_CONCURRENCY=1` to respect the free rate limits.
      - **No AI key:** `AI_PROVIDER=demo` uses hand-typed readings of the 12 samples. The checks, review screen and registration are all real.
-     - **Paid key:** Claude, Gemini or OpenAI also work (settings in the README). Why I did not use Gemini is in section 4.
+     - **Paid key:** Claude, Gemini or OpenAI also work (settings in `docs/SETUP.md`). Why I did not use Gemini is in section 4.
   3. Run `npm install && npm start`. The review screen opens at http://localhost:3000 and the mock accounting API starts on its own.
 
 Thank you for taking the time to review this. I have tried to explain why I made each choice, including what I decided not to do.
