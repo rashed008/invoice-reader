@@ -1,0 +1,38 @@
+<!-- Invoice Reader: upload invoices, see what happened to each, and review anything that needs a person. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invoice Reader</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a class="brand" href="#upload">Invoice Reader</a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#upload" data-tab="upload"><span data-t="tabUpload">Upload</span></a>
+        <a href="#needs_review" data-tab="needs_review"><span data-t="tabReview">Needs review</span> <span class="count" id="count-needs_review">0</span></a>
+        <a href="#registered" data-tab="registered"><span data-t="tabRegistered">Registered</span> <span class="count quiet" id="count-registered">0</span></a>
+        <a href="#rejected" data-tab="rejected"><span data-t="tabRejected">Rejected</span> <span class="count quiet" id="count-rejected">0</span></a>
+        <a href="#failed" data-tab="failed"><span data-t="tabFailed">Could not read</span> <span class="count quiet" id="count-failed">0</span></a>
+      </nav>
+      <button type="button" class="secondary small lang-toggle" id="lang-toggle" lang="ja">日本語</button>
+    </header>
+    <div id="setup-warnings" class="setup-warnings" role="alert" hidden></div>
+    <main id="view" tabindex="-1"><p class="loading">Loading…</p></main>
+    <dialog id="reject-dialog">
+      <form method="dialog" id="reject-form">
+        <h2 data-t="rdTitle">Reject this invoice</h2>
+        <p data-t="rdLead">It will not be registered. Say why, so the next person knows what to do.</p>
+        <label for="reject-reason" data-t="rdReason">Reason</label>
+        <textarea id="reject-reason" rows="3" required data-t-placeholder="rdPlaceholder" placeholder="For example: duplicate of YM-2026-0107, already paid"></textarea>
+        <div class="dialog-actions">
+          <button type="button" class="secondary" id="reject-cancel" data-t="cancel">Cancel</button>
+          <button type="submit" class="danger" id="reject-confirm" data-t="rdConfirm">Reject invoice</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/screen.js"></script>
+  </body>
+</html>
