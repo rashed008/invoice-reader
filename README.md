@@ -4,9 +4,9 @@ Supplier invoices still get typed in by hand, and one typo can mean paying the s
 
 ## Demo
 
-[![A quick look at the app: a batch of invoices is read, clean ones are registered and the rest wait for review](docs/demo-preview.gif)](docs/demo.mp4)
+![A quick look at the app: a batch of invoices is read, clean ones are registered and the rest wait for review](docs/demo-preview.gif)
 
-This preview runs at 8× speed. Click it, or [watch the full demo video](docs/demo.mp4).
+This preview runs at 8× speed. [Download the full demo video](https://github.com/rashed008/invoice-reader/raw/main/docs/demo.mp4) (MP4, 4 MB) to watch it at normal speed.
 
 ## Run it
 
