@@ -43,6 +43,8 @@ So I built a reader with a gatekeeper: the AI copies what is printed, plain code
 
 **What you built**
 
+In priority order: safety first (nothing wrong reaches the books, no duplicates), then the review screen, then conveniences. A fast tool that books a wrong invoice is worse than no tool.
+
 1. **AI reading** with Claude, Gemini, OpenAI or OpenRouter, chosen in `.env`. All return the same strict format: text as printed, never calculated values.
 2. **Plain-code conversion** of Japanese era dates, full-width digits, △ for minus, ¥ signs and commas.
 3. **Checks:** subtotal, tax and total recalculated exactly as the accounting API does; line maths (quantity × unit price = amount); supplier matched by tax registration number; duplicates against our records, the accounting system's list and identical files; handwriting and stamps; bank details that differ from earlier invoices; decimal quantities or prices the API cannot store; values the API would accept but are unusual (credit notes, zero totals, totals above ¥5,000,000, implausible dates, very long payment terms); and, for text PDFs, a cross-check against the PDF's own text.
@@ -78,7 +80,7 @@ browser / MCP client ─► local web API ─► queue ─► AI reader (Claude 
 - **A strict output format for every provider,** using each provider's structured-output mode, then validated again with the same schema, so a malformed reading is caught before any check runs.
 - **The provider is a setting,** so the client can pick one that fits their data-handling rules and compare them on the same samples. Claude, Gemini and OpenAI read PDFs directly; for OpenRouter, pages are turned into images first (below).
 - **Live testing: Gemini's free tier first.** I chose Gemini Flash because it costs nothing for 12 invoices, reads images and PDFs directly, and a fast, low-cost model is realistic for 1,000 invoices a month. In practice the free tier was hard going: some readings waited over three minutes, several returned "service overloaded" (503), and on one run six invoices were turned away by its rate limit. None of this came from the invoices or the checks, but I could not reliably get through all 12 in one sitting.
-- **Then OpenRouter, rather than paying.** Claude and OpenAI would have worked well, but they need paid credit and I wanted this free to run. OpenRouter offers several free image-reading models behind one key, so when one model's free pool was busy I could switch with one setting. With `meta/muse-ember-1.1:free`, all 12 samples were read in 6 to 14 seconds each in my test. Free accounts cannot send PDF files, so the app turns each PDF page into an image on the computer first; supplier names, invoice numbers and dates came through correctly on all four PDFs, including the scanned one.
+- **Then OpenRouter, rather than paying.** Claude and OpenAI would have worked well, but they need paid credit and I wanted this free to run. OpenRouter offers several free image-reading models behind one key, so when one model's free pool was busy I could switch with one setting. With `meta/muse-ember-1.1:free`, all 12 samples were read in 6 to 14 seconds each in my test. Free accounts cannot send PDF files, so the app turns each PDF page into an image on the computer first; supplier names, invoice numbers and dates came through correctly on all four PDFs, including the scanned one. The measured figures in sections 6 and 7 come from the earlier Gemini run.
 - **Free tiers are for testing only.** They are suitable here only because the samples are not real business data: Google may use free-tier content to improve its products, and free OpenRouter models should be treated the same way. Production needs a paid provider chosen and approved by the client.
 - **The PDF text layer as a free second opinion.** For PDFs with real text, every amount the AI reads must also appear in the PDF's own text.
 - **The MCP server calls the running app,** not the data, so there is one writer and one set of review rules.
@@ -150,11 +152,12 @@ If the API still refuses an invoice, its error code becomes a plain-language fin
   - A daily reconciliation: every invoice we show as registered must be in the API with the same accounting ID and amounts, and anything in the API we did not send is flagged. It would catch exactly the drift reproduced above.
   - A monthly sample audit: a person re-checks about 5% of automatically registered invoices against the documents; if errors appear, the automatic-registration rule is tightened.
   - Before each payment run, a duplicate scan flags the same supplier, amount and date under different invoice numbers.
+- **Other risks:** sending invoices to an overseas AI provider likely falls under Japan's APPI, so I would ask the client to confirm with legal advice; the accounting API key was shared by email and the API uses plain HTTP, so rotate the key and require HTTPS; and any change to bank details should be confirmed by phone with a known contact.
 
 ## 8. What you would do with another 8 hours
 
 1. **Compare the AI providers on all 12 samples** (accuracy, tokens, cost and time for each), to show which provider and settings to recommend and how often each sends invoices to review. Everything else depends on that choice.
-2. **Add sign-in, roles and a proper database** with a unique supplier-plus-invoice-number rule, plus the daily reconciliation and a read-back of every registration: the minimum before more than one person relies on the tool.
-3. **Add automatic retry with backoff for temporary provider errors, and highlight handwriting on the image,** so month-end batches need fewer manual retries and reviewers spend less time per held invoice.
+2. **Add sign-in, roles and a proper database** with a unique supplier-plus-invoice-number rule, plus the daily reconciliation and a read-back of every registration: the minimum before more than one person relies on the tool. It comes second because it protects the books once real staff use it.
+3. **Add automatic retry with backoff for temporary provider errors, and highlight handwriting on the image,** so month-end batches need fewer manual retries and reviewers spend less time per held invoice. It comes last because it saves time but does not prevent errors.
 
 Thank you.
